@@ -1,7 +1,7 @@
 import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
 import type { RawHand } from '../gesture-recognition/types.ts';
 
-const LOCAL_MODEL = '/models/hand_landmarker.task';
+const LOCAL_MODEL = `${import.meta.env.BASE_URL}models/hand_landmarker.task`;
 const REMOTE_MODEL =
   'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 
@@ -95,7 +95,7 @@ export class HandTracker {
   }
 
   private async createLandmarker() {
-    const fileset = await FilesetResolver.forVisionTasks('/mediapipe/wasm');
+    const fileset = await FilesetResolver.forVisionTasks(`${import.meta.env.BASE_URL}mediapipe/wasm`);
     const head = await fetch(LOCAL_MODEL, { method: 'HEAD' }).catch(() => null);
     // Dev servers answer unknown paths with index.html, so check the type too.
     const isLocal = head?.ok && !head.headers.get('content-type')?.includes('text/html');

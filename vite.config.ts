@@ -9,6 +9,8 @@ const server = `http://127.0.0.1:${process.env.SKY_PORT || 8000}`;
 const proxy = { '/ws': { target: server, ws: true }, '/api': { target: server } };
 
 export default defineConfig({
+  // GitHub Pages serves the game from /<repo>/; set by the deploy workflow.
+  base: process.env.BASE_PATH || '/',
   plugins: [react(), tailwindcss(), ...(lan ? [basicSsl()] : [])],
   server: { port: 5173, proxy, watch: { ignored: ['**/server/**'] } },
   preview: { proxy },
