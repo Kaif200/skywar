@@ -1,0 +1,65 @@
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', sans-serif;
+  --color-ink: #0b141b;
+  --color-panel: #101c25;
+  --color-line: #2a3b47;
+  --color-mist: #a9bac4;
+  --color-paper: #eef3f2;
+  --color-amber: #ffbe5c;
+  --color-mint: #7fe0c3;
+  --color-alarm: #ff7a66;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  color-scheme: dark;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+input[type='range'] {
+  accent-color: var(--color-amber);
+}
+
+@layer components {
+  .btn-primary {
+    @apply cursor-pointer rounded-md bg-amber px-6 py-3 font-display text-xl font-semibold text-ink transition-colors hover:bg-[#ffd08a] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn {
+    @apply cursor-pointer rounded-md border border-line bg-panel/80 px-4 py-2.5 text-base text-paper transition-colors hover:border-mist disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .field {
+    @apply rounded-md border border-line bg-panel px-3 py-1.5 text-base text-paper placeholder:text-mist/70 disabled:opacity-60;
+  }
+  .choice {
+    @apply cursor-pointer rounded-md border border-transparent px-3 py-2 text-left transition-colors hover:bg-white/8 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .choice[aria-pressed='true'] {
+    @apply border-amber/70 bg-amber/12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
